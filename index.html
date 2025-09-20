@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Доходы и расходы</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #4CAF50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        h1 {
+            margin: 0;
+        }
+        main {
+            max-width: 600px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 5px;
+            margin-top: 20px;
+            color: #4CAF50;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            padding: 8px 12px;
+            margin: 5px 0;
+            background: #f9f9f9;
+            border-radius: 6px;
+            border-left: 5px solid #4CAF50;
+            transition: background 0.3s;
+        }
+        li:hover {
+            background: #eef6ee;
+        }
+    </style>
+    <script>
+        async function loadData() {
+            try {
+                let response = await fetch("data/money.json");
+                let data = await response.json();
+
+                let incomesList = document.getElementById("incomes");
+                let expensesList = document.getElementById("expenses");
+
+                incomesList.innerHTML = "";
+                expensesList.innerHTML = "";
+
+                data.incomes.forEach(i => {
+                    let li = document.createElement("li");
+                    li.textContent = i;
+                    incomesList.appendChild(li);
+                });
+
+                data.expenses.forEach(e => {
+                    let li = document.createElement("li");
+                    li.textContent = e;
+                    li.style.borderLeftColor = "#E53935"; // красный для расходов
+                    expensesList.appendChild(li);
+                });
+            } catch (err) {
+                console.error("Ошибка загрузки данных:", err);
+            }
+        }
+
+        window.onload = loadData;
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Мои финансы</h1>
+    </header>
+    <main>
+        <h2>Доходы:</h2>
+        <ul id="incomes"></ul>
+        <h2>Расходы:</h2>
+        <ul id="expenses"></ul>
+    </main>
+</body>
+</html>

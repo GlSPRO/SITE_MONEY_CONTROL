@@ -1,0 +1,4 @@
+*.md
+*.log
+*.tmp
+.git
